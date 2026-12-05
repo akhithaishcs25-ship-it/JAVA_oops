@@ -1,0 +1,85 @@
+interface ParkingCharge {
+    void calc();
+    void dispPD();
+}
+
+class VehicleParking {
+    String vehicleNum;
+    String vehicleType;
+    int parkHours;
+
+    VehicleParking(String num, String type, int hours) {
+        vehicleNum = num;
+        vehicleType = type;
+        parkHours = hours;
+    }
+}
+
+class TwoWheeler extends VehicleParking implements ParkingCharge {
+
+    TwoWheeler(String num, int hours) {
+        super(num, "Two Wheeler", hours);
+    }
+
+    public void calc() {
+        double charge;
+
+        if (parkHours <= 2) {
+            charge = parkHours * 20;
+        } else {
+            charge = (2 * 20) + (parkHours - 2) * 10;
+        }
+
+        System.out.println("Total charge: Rs. " + charge);
+    }
+
+    public void dispPD() {
+        System.out.println("Vehicle Number: " + vehicleNum);
+        System.out.println("Vehicle Type: " + vehicleType);
+        System.out.println("Parking Hours: " + parkHours);
+        calc();
+    }
+}
+
+class FourWheeler extends VehicleParking implements ParkingCharge {
+
+    FourWheeler(String num, int hours) {
+        super(num, "Four Wheeler", hours);
+    }
+
+    public void calc() {
+        double charge;
+
+        if (parkHours <= 2) {
+            charge = parkHours * 50;
+        } else {
+            charge = (2 * 50) + (parkHours - 2) * 30;
+        }
+
+        System.out.println("Total charge: Rs. " + charge);
+    }
+
+    public void dispPD() {
+        System.out.println("Vehicle Number: " + vehicleNum);
+        System.out.println("Vehicle Type: " + vehicleType);
+        System.out.println("Parking Hours: " + parkHours);
+        calc();
+    }
+}
+
+public class llbp3b {
+    public static void main(String[] args) {
+
+        ParkingCharge parking;
+
+        parking = new TwoWheeler("KA19AB4521", 5);
+        System.out.println("Two Wheeler Parking Details");
+        parking.dispPD();
+
+        System.out.println();
+
+        parking = new FourWheeler("KA03CD8765", 4);
+        System.out.println("Four Wheeler Parking Details");
+        parking.dispPD();
+    }
+}
