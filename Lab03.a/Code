@@ -1,0 +1,56 @@
+abstract class EnergySource {
+    int sourceId;
+    String sourceName;
+    double energyGen;
+
+    EnergySource(int id, String name, double energy) {
+        sourceId = id;
+        sourceName = name;
+        energyGen = energy;
+    }
+
+    abstract double calcEff();
+
+    void display() {
+        System.out.println("Source ID:" + sourceId);
+        System.out.println("Source Name:" + sourceName);
+        System.out.println("Energy Generated:" + energyGen + "kwh");
+        System.out.println("Efficiency:" + calcEff() + "%");
+    }
+}
+
+class SolarEnergy extends EnergySource {
+    SolarEnergy(int id, String name, double energy) {
+        super(id, name, energy);
+    }
+
+    double calcEff() {
+        return (energyGen / 5000) * 100;
+    }
+}
+
+class WindEnergy extends EnergySource {
+    WindEnergy(int id, String name, double energy) {
+        super(id, name, energy);
+    }
+
+    double calcEff() {
+        return (energyGen / 8000) * 100;
+    }
+}
+
+public class llbp3a {
+    public static void main(String args[]) {
+        EnergySource src;
+
+        src = new SolarEnergy(11, "Solar Panel", 4000);
+        System.out.println("Solar Energy Details");
+        src.display();
+
+        System.out.println("");
+
+        src = new WindEnergy(12, "Wind Turbine", 6000);
+        System.out.println("Wind Energy details");
+        src.display();
+    }
+}
